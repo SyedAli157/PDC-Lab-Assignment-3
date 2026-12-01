@@ -21,3 +21,15 @@
 2. Right-click the project → **Build Path → Configure Build Path… → Libraries → Classpath → Add External JARs…**
 3. Browse to `%MPJ_HOME%\lib\mpj.jar` (`E:\mpj-v0_44\mpj-v0_44\lib\mpj.jar`) and click **Apply and Close**.
 4. Add the classes (`PingPong.java`, `ScatterGather.java`) to the `src` folder. The `import mpi.*;` statements now resolve.
+
+## 1.4 Multicore run configuration
+
+1. **Run → Run Configurations…**, right-click **MPJ Express Application → New Configuration**.
+2. **Main** tab: select the project and the main class (e.g. `PingPong`).
+3. **MPJ Express** tab:
+   - *MPJ_HOME / environment path*: `E:\mpj-v0_44\mpj-v0_44`
+   - *Number of processes*: `2` for PingPong, `4` for ScatterGather
+   - *Device*: `multicore`
+4. Click **Apply → Run**. The Console shows `MPJ Express (0.44) is started in the multicore configuration`, followed by the program output.
+
+In multicore mode every MPJ process runs as a Java thread inside a single JVM, and messages are passed through shared memory.
