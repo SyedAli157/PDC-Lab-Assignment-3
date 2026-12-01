@@ -30,4 +30,35 @@ public class PingPong {
         }
 
         // Stage 2: exchange data
-    }}
+        int[] counter = new int[1];
+
+        if (rank == 0) {
+            counter[0] = 0;
+            System.out.println("Process 0: starting ping-pong with counter = " + counter[0]);
+            while (true) {
+                MPI.COMM_WORLD.Send(counter, 0, 1, MPI.INT, 1, TAG);
+                System.out.println("Process 0: PING -> sent counter " + counter[0] + " to Process 1");
+                MPI.COMM_WORLD.Recv(counter, 0, 1, MPI.INT, 1, TAG);
+                System.out.println("Process 0: PONG <- received counter " + counter[0] + " from Process 1");
+                if (counter[0] >= THRESHOLD) {
+                    System.out.println("Process 0: threshold " + THRESHOLD + " reached, stopping.");
+                    break;
+                }
+            }
+        } else {
+            while (true) {
+                MPI.COMM_WORLD.Recv(counter, 0, 1, MPI.INT, 0, TAG);
+                counter[0]++;
+                System.out.println("Process 1: received, incremented counter to " + counter[0]);
+                MPI.COMM_WORLD.Send(counter, 0, 1, MPI.INT, 0, TAG);
+                if (counter[0] >= THRESHOLD) {
+                    System.out.println("Process 1: threshold " + THRESHOLD + " reached, stopping.");
+                    break;
+                }
+            }
+        }
+
+        // Stage 3: exit cleanly
+        MPI.Finalize();
+    }
+}
