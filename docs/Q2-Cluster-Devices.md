@@ -74,3 +74,12 @@ Every compute node runs an `mpjdaemon` that receives job requests from `mpjrun` 
 | `mpjhalt machines` | Stops the daemons on all nodes |
 
 On Windows the daemon is installed as a service on each node with `mpjdaemon.bat -boot` and stopped with `mpjdaemon.bat -halt`.
+
+## 2.5 JVM options, application arguments and logging
+
+- **JVM memory parameters:** pass them to every process's JVM through `mpjrun`'s JVM argument option, e.g. `mpjrun.bat -np 4 -J "-Xms256m -Xmx1024m" MyClass`. This sets the starting (`-Xms`) and maximum (`-Xmx`) heap of each process.
+- **Application arguments:** write them after the class name, e.g. `mpjrun.bat -np 4 MyClass input.txt 100`. Inside the program, `String[] appArgs = MPI.Init(args);` returns the user arguments with the MPJ runtime's own arguments removed.
+- **Logging:**
+  - *Execution scripts:* `mpjrun` accepts `-mpjlog` to write runtime logs.
+  - *Core libraries and daemons:* logging levels (e.g. `OFF`, `INFO`, `DEBUG`) are set in `%MPJ_HOME%\conf\mpjexpress.conf` for the runtime and for `mpjdaemon`.
+  - Log files are written to `%MPJ_HOME%\logs`. Logging slows execution, so it is turned on only while troubleshooting.
