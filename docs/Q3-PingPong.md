@@ -27,3 +27,20 @@
 - **`MPI.COMM_WORLD`** – contains all processes started by `mpjrun`. It is the default communicator.
 - **`MPI.COMM_SELF`** – contains only the calling process (size 1). It is useful for calls that need a communicator but involve only the process itself.
 - **`MPI.COMM_NULL`** – an invalid "no communicator" handle. Operations that create communicators return it to processes that are not members, and it is used to check that.
+
+## 3.5 Ping-pong design
+
+- Runs with exactly **2 processes** (`mpjrun.bat -np 2 PingPong`). Otherwise rank 0 prints a message and both ranks finalize.
+- The counter is a one-element `int[]` buffer, because MPJ sends arrays.
+- **Process 0:** sets `counter[0] = 0` and then loops:
+  - `Send` the counter to rank 1 (**ping**)
+  - `Recv` the counter back from rank 1 (**pong**)
+  - stop when `counter[0] >= 10`
+- **Process 1:** loops:
+  - `Recv` from rank 0
+  - `counter[0]++`
+  - `Send` the counter back
+  - stop once the value it sent reaches 10
+- Both ranks use the same tag (99) and the same stopping test, so they leave the loop in the same round. No message is left unmatched, and both call `MPI.Finalize()`.
+
+Sequence: 0 → (P1 makes 1) → 1 → (P1 makes 2) → … → (P1 makes 10) → 10 → both stop. In total that is 10 pings and 10 pongs.
