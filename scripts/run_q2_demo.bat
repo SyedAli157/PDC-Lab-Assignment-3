@@ -15,7 +15,7 @@ echo ================================================================
 echo ^> mpjrun.bat -np 2 Q2Args   (default JVM, no arguments)
 call mpjrun.bat -np 2 Q2Args
 echo.
-echo ^> mpjrun.bat -np 2 -J "-Xms64m -Xmx512m" Q2Args input.txt 100
-call mpjrun.bat -np 2 -J "-Xms64m -Xmx512m" Q2Args input.txt 100
+echo ^> mpjrun.bat -np 2 -Xms64m -Xmx512m Q2Args input.txt 100
+call mpjrun.bat -np 2 -Xms64m -Xmx512m Q2Args input.txt 100
 echo.
 pause

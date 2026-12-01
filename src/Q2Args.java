@@ -4,7 +4,7 @@ import mpi.MPI;
  * Question 2 - shows JVM heap settings and application arguments
  * received by every MPJ Express process.
  *
- * Run: mpjrun.bat -np 2 -J "-Xms64m -Xmx512m" Q2Args input.txt 100
+ * Run: mpjrun.bat -np 2 -Xms64m -Xmx512m Q2Args input.txt 100
  */
 public class Q2Args {
     public static void main(String[] args) throws Exception {
