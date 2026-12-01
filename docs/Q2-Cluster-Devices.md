@@ -45,3 +45,19 @@
 7. **Deploy:** copy `nativempjdev.dll` into `%MPJ_HOME%\lib`. The Java side loads it with `System.loadLibrary("nativempjdev")` when `-dev native` is used.
 
 *Prerequisites:* Visual Studio with the "Desktop development with C++" workload, the MS-MPI SDK (`msmpisdk.msi`) and the MS-MPI runtime (`msmpisetup.exe`).
+
+## 2.3 The machines configuration file
+
+- A plain text file (usually called `machines`) with **one host name or IP address per line**.
+- Ranks are given out in the order the hosts are listed. With `-np` larger than the number of lines, the list is reused round-robin.
+- Lines starting with `#` are comments.
+
+```
+# machines
+192.168.1.10
+192.168.1.11
+192.168.1.12
+192.168.1.13
+```
+
+It is passed to the runtime with `-machinesfile machines` (default name `machines` in the current folder).
