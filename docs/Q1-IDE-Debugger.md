@@ -7,3 +7,10 @@
 - **Eclipse IDE for Java Developers** – the IDE in which the program is written, run and debugged (`E:\eclipse-java-2026-09-R-win32-x86_64\eclipse`).
 - **MPJ Express Debugger plugin** – `MPJ_Express_Debugger_1.0.0.jar`, which adds the *MPJ Express Application* launch type to Eclipse.
 - **Administrator rights** – Eclipse must be able to write to its own install folder and open debug sockets, so it is started as Administrator.
+
+## 1.2 Installing the MPJ Express Debugger plugin
+
+1. Unpack `mpj_debugger-v_1.0.0.zip`. It contains the folder `MPJ_Express_Debugger` with the file `MPJ_Express_Debugger_1.0.0.jar`.
+2. Copy `MPJ_Express_Debugger_1.0.0.jar` into the `plugins` folder of the Eclipse installation (`...\eclipse\plugins`).
+3. Close Eclipse if it is open. Right-click `eclipse.exe` and choose **Run as administrator** so the new plugin is registered.
+4. Open **Run → Run Configurations…**. If the install worked, **MPJ Express Application** appears in the list of launch types on the left.
