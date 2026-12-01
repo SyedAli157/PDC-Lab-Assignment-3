@@ -14,3 +14,10 @@
 2. Copy `MPJ_Express_Debugger_1.0.0.jar` into the `plugins` folder of the Eclipse installation (`...\eclipse\plugins`).
 3. Close Eclipse if it is open. Right-click `eclipse.exe` and choose **Run as administrator** so the new plugin is registered.
 4. Open **Run → Run Configurations…**. If the install worked, **MPJ Express Application** appears in the list of launch types on the left.
+
+## 1.3 Creating the Java project and linking mpj.jar
+
+1. **File → New → Java Project**, name it (e.g. `PDC_Assignment3`) and click Finish.
+2. Right-click the project → **Build Path → Configure Build Path… → Libraries → Classpath → Add External JARs…**
+3. Browse to `%MPJ_HOME%\lib\mpj.jar` (`E:\mpj-v0_44\mpj-v0_44\lib\mpj.jar`) and click **Apply and Close**.
+4. Add the classes (`PingPong.java`, `ScatterGather.java`) to the `src` folder. The `import mpi.*;` statements now resolve.
