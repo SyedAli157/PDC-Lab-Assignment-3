@@ -59,3 +59,12 @@ This lets you watch, for example, rank 1 waiting inside `Recv` while rank 0 is s
 | Daemons | Not needed | `mpjdaemon` must be running on every node |
 
 In cluster mode the MPJ daemons on each node start the processes. Each JVM is started with a JDWP agent on the debug port, and Eclipse attaches to each one.
+
+## 1.7 Fixing working-directory / state partition errors in cluster mode
+
+In cluster mode the daemon on each node starts the JVM in a working directory and loads the class files from there. If the path that exists on the head node does not exist on the other nodes, the processes fail to start or the job ends partly started (a *partitioned* state where some ranks run and others don't). To fix this:
+
+- Put the compiled classes in the **same absolute path on every node**, or use a shared folder (NFS/SMB) that all nodes mount at the same path.
+- Pass the directory explicitly with `mpjrun -wdir <path>` so every daemon uses it.
+- Clear leftover processes from the failed run with `mpjclean machines` (or restart the daemons with `mpjhalt` / `mpjboot`), then run again.
+- Check that every node in the machines file is reachable and that its daemon is up (`mpjstatus machines`).
