@@ -15,3 +15,9 @@
 - Between nodes, it uses **niodev** sockets.
 - This gives shared-memory speed for intra-node messages and still scales across the network.
 - Usage: `mpjrun.bat -np 8 -dev hybdev -machinesfile machines MyClass`
+
+**native device**
+- A thin JNI layer that forwards MPJ calls to a **native MPI library** (MS-MPI on Windows, MPICH or Open MPI on Linux).
+- Message passing is done by the native MPI, so it can use fast interconnects (e.g. InfiniBand) and the vendor's tuned collectives.
+- Needs the JNI wrapper library (`nativempjdev.dll` on Windows, `libnativempjdev.so` on Linux) in `%MPJ_HOME%\lib`.
+- Usage: `mpjrun.bat -np 4 -dev native MyClass` (the job is launched through the native MPI launcher).
