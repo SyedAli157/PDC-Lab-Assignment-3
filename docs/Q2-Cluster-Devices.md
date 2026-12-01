@@ -61,3 +61,7 @@
 ```
 
 It is passed to the runtime with `-machinesfile machines` (default name `machines` in the current folder).
+
+## 2.4 Managing the MPJ daemons
+
+Every compute node runs an `mpjdaemon` that receives job requests from `mpjrun` and starts the JVMs. Administrative scripts (Linux names, run with the machines file):
