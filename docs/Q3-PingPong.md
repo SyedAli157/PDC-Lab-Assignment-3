@@ -16,3 +16,8 @@
 | `MPI_SEND` | `COMM_WORLD.Send(buf, offset, count, type, dest, tag)` | Sends a message to one process |
 | `MPI_RECV` | `COMM_WORLD.Recv(buf, offset, count, type, source, tag)` | Receives a matching message (blocks until it arrives) |
 | `MPI_FINALIZE` | `MPI.Finalize()` | Shuts MPI down |
+
+## 3.3 Point-to-point vs collective communication
+
+- **Point-to-point:** one sender and one receiver, identified by rank and tag (`Send`/`Recv`, `Isend`/`Irecv`). Used for pipelines and request/reply patterns, like the ping-pong below.
+- **Collective:** *every* process in the communicator takes part in the same call (`Bcast`, `Scatter`, `Gather`, `Reduce`, `Barrier`). Used to distribute or combine data across a whole group in one step.
