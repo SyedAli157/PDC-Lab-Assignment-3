@@ -1,1 +1,9 @@
 # Q1 – IDE Setup, Debugger Plugin, and Multicore / Remote Debugging
+
+## 1.1 System prerequisites
+
+- **Java Development Kit (JDK)** – used to compile and run MPJ programs. On this machine the JDK is at `E:\oracleJdk-27` and `JAVA_HOME` points to it.
+- **MPJ Express** – the Java message-passing library (version 0.44 here, at `E:\mpj-v0_44\mpj-v0_44`). The `MPJ_HOME` environment variable must point to this folder, and `%MPJ_HOME%\bin` must be on `PATH` so `mpjrun.bat` can be found.
+- **Eclipse IDE for Java Developers** – the IDE in which the program is written, run and debugged (`E:\eclipse-java-2026-09-R-win32-x86_64\eclipse`).
+- **MPJ Express Debugger plugin** – `MPJ_Express_Debugger_1.0.0.jar`, which adds the *MPJ Express Application* launch type to Eclipse.
+- **Administrator rights** – Eclipse must be able to write to its own install folder and open debug sockets, so it is started as Administrator.
