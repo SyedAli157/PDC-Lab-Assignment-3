@@ -14,11 +14,15 @@ Parallel Java programs written with **MPJ Express**.
 
 ## Running (multicore mode, Windows)
 
+Tested with MPJ Express 0.44 (`E:\mpj-v0_44\mpj-v0_44`) and JDK 27.
+
 ```bat
-set MPJ_HOME=C:\mpj
-set PATH=%PATH%;%MPJ_HOME%\bin
+set MPJ_HOME=E:\mpj-v0_44\mpj-v0_44
+set PATH=%MPJ_HOME%\bin;%PATH%
 javac -cp .;%MPJ_HOME%\lib\mpj.jar -d bin src\*.java
 cd bin
 mpjrun.bat -np 2 PingPong
 mpjrun.bat -np 4 ScatterGather
 ```
+
+Or just double-click `scripts\run_q3.bat` / `scripts\run_q4.bat`.
