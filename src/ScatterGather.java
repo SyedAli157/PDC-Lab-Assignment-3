@@ -18,4 +18,21 @@ public class ScatterGather {
     public static void main(String[] args) throws Exception {
         MPI.Init(args);
         int rank = MPI.COMM_WORLD.Rank();
+        int size = MPI.COMM_WORLD.Size();
+
+        int total = UNIT_SIZE * size;          // 16 when run with 4 processes
+        int[] sendbuf = new int[total];        // only filled at the root
+        int[] recvbuf = new int[UNIT_SIZE];    // each process's block
+        int[] newbuf  = new int[total];        // gathered result at the root
+
+        if (rank == ROOT) {
+            for (int i = 0; i < total; i++) {
+                sendbuf[i] = i + 1;
+            }
+            System.out.print("Process 0: original array =");
+            for (int v : sendbuf) System.out.print(" " + v);
+            System.out.println();
+        }
+
+        // Scatter(sendbuf, sendoffset, sendcount, sendtype,
     }}
