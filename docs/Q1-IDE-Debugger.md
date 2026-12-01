@@ -47,3 +47,15 @@ In multicore mode every MPJ process runs as a Java thread inside a single JVM, a
    - **Resume (F8)** – run to the next breakpoint.
 
 This lets you watch, for example, rank 1 waiting inside `Recv` while rank 0 is stopped before its `Send`.
+
+## 1.6 Remote debugging: multicore vs. cluster mode
+
+| | Multicore mode | Cluster (distributed) mode |
+|---|---|---|
+| Where processes run | Threads in one JVM on the local host | Separate JVMs on different nodes |
+| How the debugger connects | One socket on the host, e.g. `localhost:8000` | One debug port per node/process, attached to `host:port` |
+| What tells MPJ where to run | `-dev multicore`, no hosts file | A configuration (machines) file listing node names/IPs, plus `-dev niodev` or `hybdev` |
+| Eclipse setup | *Remote Java Application* → host `localhost`, port `8000` | One *Remote Java Application* per node → that node's IP and port |
+| Daemons | Not needed | `mpjdaemon` must be running on every node |
+
+In cluster mode the MPJ daemons on each node start the processes. Each JVM is started with a JDWP agent on the debug port, and Eclipse attaches to each one.
