@@ -65,3 +65,12 @@ It is passed to the runtime with `-machinesfile machines` (default name `machine
 ## 2.4 Managing the MPJ daemons
 
 Every compute node runs an `mpjdaemon` that receives job requests from `mpjrun` and starts the JVMs. Administrative scripts (Linux names, run with the machines file):
+
+| Command | What it does |
+|---|---|
+| `mpjboot machines` | Starts the daemon on every node in the file |
+| `mpjstatus machines` | Shows whether each node's daemon is running |
+| `mpjclean machines` | Kills leftover MPJ processes from crashed or stuck jobs |
+| `mpjhalt machines` | Stops the daemons on all nodes |
+
+On Windows the daemon is installed as a service on each node with `mpjdaemon.bat -boot` and stopped with `mpjdaemon.bat -halt`.
