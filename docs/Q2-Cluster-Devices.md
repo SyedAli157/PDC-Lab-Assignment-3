@@ -28,3 +28,20 @@
 | Transport | TCP sockets | Shared memory + TCP | Native MPI |
 | Best for | Portable clusters | Clusters of multicore nodes | HPC with fast interconnect |
 | Extra install | None | None | MPI library + DLL |
+
+## 2.2 Building nativempjdev.dll in Visual Studio
+
+1. **Create the project:** open Visual Studio → **Create a new project → Empty Project (C++)**, name it `nativempjdev`, and set the platform to **x64**.
+2. **Make it a DLL:** Project → Properties → *Configuration Properties → General → Configuration Type* = **Dynamic Library (.dll)**.
+3. **Include directories:** *C/C++ → General → Additional Include Directories*:
+   - `%JAVA_HOME%\include`
+   - `%JAVA_HOME%\include\win32`
+   - `%MSMPI_INC%` and `%MSMPI_INC%\x64`
+4. **Link MS-MPI:**
+   - *Linker → General → Additional Library Directories* = `%MSMPI_LIB64%`
+   - *Linker → Input → Additional Dependencies* = add `msmpi.lib`
+5. **Add the sources:** add the native C source files (`*.c`) and JNI header files (`*.h`) of the native device that come with MPJ Express (`%MPJ_HOME%\src\mpjdev\natmpjdev\lib`) to *Source Files* and *Header Files*.
+6. **Build:** choose **Release | x64** → **Build Solution**. The output is `x64\Release\nativempjdev.dll`.
+7. **Deploy:** copy `nativempjdev.dll` into `%MPJ_HOME%\lib`. The Java side loads it with `System.loadLibrary("nativempjdev")` when `-dev native` is used.
+
+*Prerequisites:* Visual Studio with the "Desktop development with C++" workload, the MS-MPI SDK (`msmpisdk.msi`) and the MS-MPI runtime (`msmpisetup.exe`).
