@@ -36,7 +36,7 @@ In multicore mode every MPJ process runs as a Java thread inside a single JVM, a
 
 ## 1.5 Local debugging workflow
 
-1. Open the same configuration and go to the **MPJ Parameters** tab. Click **Add** and enter the debug port parameter with **value = 8000**. The runtime then opens a JDWP debug socket starting at port 8000.
+1. Open the same configuration and go to the **MPJ Parameters** tab. Click **Add** and enter the debug port parameter with **value = 8000**. This is the same as `mpjrun`'s `-debug` option (`mpjrun -h` shows its default, 24500). The runtime then opens a JDWP debug socket starting at port 8000.
 2. Place breakpoints by double-clicking the left margin of the editor, e.g. on the `Send` and `Recv` lines of `PingPong`.
 3. Start with **Run → Debug Configurations → Debug** (or the bug icon). Eclipse asks to switch to the **Debug Perspective**. Accept.
 4. The **Debug** view lists one thread per MPJ process (rank 0, rank 1, …). Selecting a thread shows its own call stack, and the **Variables** view shows that rank's values (e.g. `rank`, `counter[0]`).
