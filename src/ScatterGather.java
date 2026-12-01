@@ -49,4 +49,16 @@ public class ScatterGather {
         System.out.println("Process " + rank + ": received" + before + " -> doubled" + after);
 
         // Gather(sendbuf, sendoffset, sendcount, sendtype,
-    }}
+        //        recvbuf, recvoffset, recvcount, recvtype, root)
+        MPI.COMM_WORLD.Gather(recvbuf, 0, UNIT_SIZE, MPI.INT,
+                              newbuf, 0, UNIT_SIZE, MPI.INT, ROOT);
+
+        if (rank == ROOT) {
+            System.out.print("Process 0: gathered array =");
+            for (int v : newbuf) System.out.print(" " + v);
+            System.out.println();
+        }
+
+        MPI.Finalize();
+    }
+}
