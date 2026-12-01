@@ -22,3 +22,12 @@ So Scatter followed by Gather with the same block size returns data to the same 
 | `recvcount` | Number of elements received **by each process** (Scatter) or **from each process** (Gather) |
 | `recvtype` | MPJ datatype of the receive elements |
 | `root` | Rank that sends (Scatter) or collects (Gather) the data |
+
+## 4.3 Program design (4 processes, unit size 4)
+
+1. `MPI.Init`; get `rank` and `size` (= 4). Then `total = UNIT_SIZE × size = 16`.
+2. **Root (rank 0)** fills `sendbuf` with the 16 values 1 … 16 and prints them.
+3. **Scatter:** `Scatter(sendbuf, 0, 4, MPI.INT, recvbuf, 0, 4, MPI.INT, 0)`. Rank 0 gets 1–4, rank 1 gets 5–8, rank 2 gets 9–12 and rank 3 gets 13–16.
+4. **Local work:** every rank doubles its 4 values and prints before/after.
+5. **Gather:** `Gather(recvbuf, 0, 4, MPI.INT, newbuf, 0, 4, MPI.INT, 0)` collects the doubled blocks into `newbuf` at the root.
+6. The root prints `2 4 6 … 32`, and all ranks call `MPI.Finalize()`.
