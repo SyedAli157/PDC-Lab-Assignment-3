@@ -33,3 +33,17 @@
 4. Click **Apply → Run**. The Console shows `MPJ Express (0.44) is started in the multicore configuration`, followed by the program output.
 
 In multicore mode every MPJ process runs as a Java thread inside a single JVM, and messages are passed through shared memory.
+
+## 1.5 Local debugging workflow
+
+1. Open the same configuration and go to the **MPJ Parameters** tab. Click **Add** and enter the debug port parameter with **value = 8000**. The runtime then opens a JDWP debug socket starting at port 8000.
+2. Place breakpoints by double-clicking the left margin of the editor, e.g. on the `Send` and `Recv` lines of `PingPong`.
+3. Start with **Run → Debug Configurations → Debug** (or the bug icon). Eclipse asks to switch to the **Debug Perspective**. Accept.
+4. The **Debug** view lists one thread per MPJ process (rank 0, rank 1, …). Selecting a thread shows its own call stack, and the **Variables** view shows that rank's values (e.g. `rank`, `counter[0]`).
+5. Step through the selected process:
+   - **Step Into (F5)** – enter the method on the current line (e.g. into `Send`).
+   - **Step Over (F6)** – run the current line and stop at the next one.
+   - **Step Return (F7)** – finish the current method and return to the caller.
+   - **Resume (F8)** – run to the next breakpoint.
+
+This lets you watch, for example, rank 1 waiting inside `Recv` while rank 0 is stopped before its `Send`.
