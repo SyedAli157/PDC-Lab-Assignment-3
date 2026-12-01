@@ -35,4 +35,18 @@ public class ScatterGather {
         }
 
         // Scatter(sendbuf, sendoffset, sendcount, sendtype,
+        //         recvbuf, recvoffset, recvcount, recvtype, root)
+        MPI.COMM_WORLD.Scatter(sendbuf, 0, UNIT_SIZE, MPI.INT,
+                               recvbuf, 0, UNIT_SIZE, MPI.INT, ROOT);
+
+        StringBuilder before = new StringBuilder();
+        for (int i = 0; i < UNIT_SIZE; i++) {
+            before.append(' ').append(recvbuf[i]);
+            recvbuf[i] = recvbuf[i] * 2;       // local computation
+        }
+        StringBuilder after = new StringBuilder();
+        for (int v : recvbuf) after.append(' ').append(v);
+        System.out.println("Process " + rank + ": received" + before + " -> doubled" + after);
+
+        // Gather(sendbuf, sendoffset, sendcount, sendtype,
     }}
