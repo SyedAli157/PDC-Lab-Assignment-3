@@ -21,3 +21,10 @@
 - Message passing is done by the native MPI, so it can use fast interconnects (e.g. InfiniBand) and the vendor's tuned collectives.
 - Needs the JNI wrapper library (`nativempjdev.dll` on Windows, `libnativempjdev.so` on Linux) in `%MPJ_HOME%\lib`.
 - Usage: `mpjrun.bat -np 4 -dev native MyClass` (the job is launched through the native MPI launcher).
+
+| | niodev | hybdev | native |
+|---|---|---|---|
+| Written in | Pure Java | Pure Java | Java + C (JNI) |
+| Transport | TCP sockets | Shared memory + TCP | Native MPI |
+| Best for | Portable clusters | Clusters of multicore nodes | HPC with fast interconnect |
+| Extra install | None | None | MPI library + DLL |
