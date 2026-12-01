@@ -77,7 +77,7 @@ On Windows the daemon is started on every node with `mpjdaemon.bat -boot` and st
 
 ## 2.5 JVM options, application arguments and logging
 
-- **JVM memory parameters:** pass them to every process's JVM through `mpjrun`'s JVM argument option, e.g. `mpjrun.bat -np 4 -J "-Xms256m -Xmx1024m" MyClass`. This sets the starting (`-Xms`) and maximum (`-Xmx`) heap of each process.
+- **JVM memory parameters:** `mpjrun -h` lists "...any JVM arguments...", so heap flags are written directly before the class name, e.g. `mpjrun.bat -np 4 -Xms64m -Xmx512m MyClass`. Every process's JVM then starts with that minimum (`-Xms`) and maximum (`-Xmx`) heap. (A `-J` wrapper is not accepted by 0.44: it fails with *Unrecognized option: -J*.)
 - **Application arguments:** write them after the class name, e.g. `mpjrun.bat -np 4 MyClass input.txt 100`. Inside the program, `String[] appArgs = MPI.Init(args);` returns the user arguments with the MPJ runtime's own arguments removed.
 - **Logging:** log levels are set in `%MPJ_HOME%\conf\mpjexpress.conf` (values `OFF` or `DEBUG`):
   - `mpjexpress.mpjrun.loglevel` – the execution script (`mpjrun`)
