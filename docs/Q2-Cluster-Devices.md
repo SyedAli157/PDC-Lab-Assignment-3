@@ -73,13 +73,14 @@ Every compute node runs an `mpjdaemon` that receives job requests from `mpjrun` 
 | `mpjclean machines` | Kills leftover MPJ processes from crashed or stuck jobs |
 | `mpjhalt machines` | Stops the daemons on all nodes |
 
-On Windows the daemon is installed as a service on each node with `mpjdaemon.bat -boot` and stopped with `mpjdaemon.bat -halt`.
+On Windows the daemon is started on every node with `mpjdaemon.bat -boot` and stopped with `mpjdaemon.bat -halt` (as stated in MPJ Express's `README-win.txt`).
 
 ## 2.5 JVM options, application arguments and logging
 
 - **JVM memory parameters:** pass them to every process's JVM through `mpjrun`'s JVM argument option, e.g. `mpjrun.bat -np 4 -J "-Xms256m -Xmx1024m" MyClass`. This sets the starting (`-Xms`) and maximum (`-Xmx`) heap of each process.
 - **Application arguments:** write them after the class name, e.g. `mpjrun.bat -np 4 MyClass input.txt 100`. Inside the program, `String[] appArgs = MPI.Init(args);` returns the user arguments with the MPJ runtime's own arguments removed.
-- **Logging:**
-  - *Execution scripts:* `mpjrun` accepts `-mpjlog` to write runtime logs.
-  - *Core libraries and daemons:* logging levels (e.g. `OFF`, `INFO`, `DEBUG`) are set in `%MPJ_HOME%\conf\mpjexpress.conf` for the runtime and for `mpjdaemon`.
-  - Log files are written to `%MPJ_HOME%\logs`. Logging slows execution, so it is turned on only while troubleshooting.
+- **Logging:** log levels are set in `%MPJ_HOME%\conf\mpjexpress.conf` (values `OFF` or `DEBUG`):
+  - `mpjexpress.mpjrun.loglevel` – the execution script (`mpjrun`)
+  - `mpjexpress.mpi.loglevel` – the core MPI library
+  - `mpjexpress.mpjdaemon.loglevel` – the background daemons
+  - Logs are written to `%MPJ_HOME%\logs`. Logging slows execution, so keep it `OFF` except while troubleshooting.
