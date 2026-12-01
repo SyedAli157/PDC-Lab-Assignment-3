@@ -21,3 +21,9 @@
 
 - **Point-to-point:** one sender and one receiver, identified by rank and tag (`Send`/`Recv`, `Isend`/`Irecv`). Used for pipelines and request/reply patterns, like the ping-pong below.
 - **Collective:** *every* process in the communicator takes part in the same call (`Bcast`, `Scatter`, `Gather`, `Reduce`, `Barrier`). Used to distribute or combine data across a whole group in one step.
+
+## 3.4 Predefined communicators
+
+- **`MPI.COMM_WORLD`** – contains all processes started by `mpjrun`. It is the default communicator.
+- **`MPI.COMM_SELF`** – contains only the calling process (size 1). It is useful for calls that need a communicator but involve only the process itself.
+- **`MPI.COMM_NULL`** – an invalid "no communicator" handle. Operations that create communicators return it to processes that are not members, and it is used to check that.
